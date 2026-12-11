@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:gestion_colaboradores/models/user.dart';
 import 'package:gestion_colaboradores/services/users_service.dart';
