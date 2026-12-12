@@ -1,7 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../models/user.dart';
-import '../services/users_service.dart';
+import 'package:gestion_colaboradores/models/user.dart';
+import 'package:gestion_colaboradores/services/users_service.dart';
+import 'dart:convert';
 
 class UserProvider extends ChangeNotifier {
   final UsersService _usersService = UsersService();
@@ -13,22 +14,82 @@ class UserProvider extends ChangeNotifier {
   // Lista de IDs de colaboradores favoritos
   List<int> favoriteIds = [];
 
-  // Obtener colaboradores desde la API
+  // Obtener colaboradores y recuperar modificaciones guardadas
   Future<void> loadUsers() async {
+
     isLoading = true;
     notifyListeners();
 
     try {
+      
       users = await _usersService.getUsers();
-    } catch (e) {
-      debugPrint(e.toString());
-    }
+ 
+      final prefs = await SharedPreferences.getInstance();
+ 
+      final changes = prefs.getString('user_changes');
 
-    isLoading = false;
-    notifyListeners();
+      if (changes != null) {
+        final savedChanges =
+            jsonDecode(changes) as Map<String, dynamic>;
+
+        // Recorrer los colaboradores
+        for (final user in users) {
+          final saved = savedChanges[user.id.toString()];
+
+          if (saved is Map<String, dynamic>) {
+            // Aplicar las modificaciones guardadas
+            user.name = saved['name'] ?? user.name;
+            user.email = saved['email'] ?? user.email;
+            user.phone = saved['phone'] ?? user.phone;
+          }
+        }
+      }
+    } catch (e) {
+      debugPrint('Error al cargar colaboradores: $e');
+    } finally {
+      isLoading = false;
+      notifyListeners();
+    }
   }
 
-  // Cargar favoritos guardados en el dispositivo
+  
+ 
+  void updateUser(User updatedUser) {
+
+    final index = users.indexWhere(
+      (user) => user.id == updatedUser.id,
+    );
+
+    if (index != -1) {
+      users[index] = updatedUser;
+      notifyListeners();
+    }
+  }
+
+    // Guardar modificaciones localmente
+  Future<void> saveUserChanges(User user) async {
+    final prefs = await SharedPreferences.getInstance();
+
+    final changes = prefs.getString('user_changes');
+
+    Map<String, dynamic> savedChanges = {};
+
+    if (changes != null) {
+      savedChanges = jsonDecode(changes);
+    }
+
+    savedChanges[user.id.toString()] = {
+      'name': user.name,
+      'email': user.email,
+      'phone': user.phone,
+    };
+
+    await prefs.setString(
+      'user_changes',
+      jsonEncode(savedChanges),
+    );
+  }
+
   Future<void> loadFavorites() async {
     final prefs = await SharedPreferences.getInstance();
 

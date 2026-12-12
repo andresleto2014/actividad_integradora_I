@@ -1,30 +1,43 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:countries_world/main.dart';
+import 'package:gestion_colaboradores/screens/edit_user_screen.dart';
+import 'package:gestion_colaboradores/models/user.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('Validar formulario de colaborador', (WidgetTester tester) async {
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    // Crear un colaborador de prueba
+    final user = User(
+      id: 1,
+      name: 'Steve Andres Herrera',
+      username: 'aherrera',
+      email: 'andres@wu.com',
+      phone: '593993993',
+      website: 'wu.com',
+    );
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+    // Mostrar el formulario de edición
+    await tester.pumpWidget(
+      MaterialApp(
+        home: EditUserScreen(user: user),
+      ),
+    );
+
+    // Verificar que aparece el formulario
+    expect(find.text('Editar colaborador'), findsOneWidget);
+
+    // Verificar que aparece el botón
+    expect(find.text('Validar datos'), findsOneWidget);
+
+    // Presionar el botón
+    await tester.tap(find.text('Validar datos'));
     await tester.pump();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    // Comprobar que los datos son válidos
+    expect(
+      find.text('Formulario validado correctamente'),
+      findsOneWidget,
+    );
   });
 }
