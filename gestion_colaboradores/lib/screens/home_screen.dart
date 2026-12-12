@@ -16,9 +16,11 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
 
-    Future.microtask(() {
-      context.read<UserProvider>().loadUsers();
+    Future.microtask(() async {
+      await context.read<UserProvider>().loadUsers();
+      await context.read<UserProvider>().loadFavorites();
     });
+
   }
 
   @override
@@ -51,23 +53,37 @@ class _HomeScreenState extends State<HomeScreen> {
               itemBuilder: (context, index) {
                 final user = provider.users[index];
 
-                return ListTile(
-                  leading: CircleAvatar(
-                    child: Text(user.id.toString()),
+              return ListTile(
+                leading: CircleAvatar(
+                  child: Text(user.id.toString()),
+                ),
+                title: Text(user.name),
+                subtitle: Text(user.email),
+
+                trailing: IconButton(
+                  icon: Icon(
+                    provider.isFavorite(user.id)
+                        ? Icons.star
+                        : Icons.star_border,
+                    color: Colors.amber,
                   ),
-                  title: Text(user.name),
-                  subtitle: Text(user.email),
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => DetailScreen(
-                          user: user,
-                        ),
-                      ),
-                    );
+                  onPressed: () {
+                    provider.toggleFavorite(user.id);
                   },
-                );
+                ),
+
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => DetailScreen(
+                        user: user,
+                      ),
+                    ),
+                  );
+                },
+              );
+              
               },
             ),
     );
