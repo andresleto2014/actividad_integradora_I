@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-
+import 'package:gestion_colaboradores/widgets/users_card.dart';
 import 'package:gestion_colaboradores/providers/users_provider.dart';
 import 'package:gestion_colaboradores/screens/detail_screen.dart';
 import 'package:gestion_colaboradores/screens/favorites_screen.dart';
@@ -108,35 +108,15 @@ class _HomeScreenState extends State<HomeScreen> {
                         itemBuilder: (context, index) {
 
                           final user = filteredUsers[index];
+                          return UserCard(
+                            user: user,
 
-                          return ListTile(
+                            isFavorite: provider.isFavorite(user.id),
 
-                            // Número del colaborador
-                            leading: CircleAvatar(
-                              child: Text(user.id.toString()),
-                            ),
+                            onFavorite: () {
+                              provider.toggleFavorite(user.id);
+                            },
 
-                            // Nombre
-                            title: Text(user.name),
-
-                            // Correo electrónico
-                            subtitle: Text(user.email),
-
-                            // Botón de favoritos
-                            trailing: IconButton(
-                              icon: Icon(
-                                provider.isFavorite(user.id)
-                                    ? Icons.star
-                                    : Icons.star_border,
-                                color: Colors.amber,
-                              ),
-
-                              onPressed: () {
-                                provider.toggleFavorite(user.id);
-                              },
-                            ),
-
-                            // Abrir detalle del colaborador
                             onTap: () {
                               Navigator.push(
                                 context,
@@ -148,6 +128,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               );
                             },
                           );
+
                         },
                       ),
           ),

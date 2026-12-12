@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../providers/users_provider.dart';
+import 'package:gestion_colaboradores/widgets/users_card.dart';
 import 'detail_screen.dart';
 
 class FavoritesScreen extends StatelessWidget {
@@ -31,38 +32,28 @@ class FavoritesScreen extends StatelessWidget {
 
               itemBuilder: (context, index) {
 
-                final user = favorites[index];
+              final user = favorites[index];
 
-                return ListTile(
-                  leading: CircleAvatar(
-                    child: Text(user.id.toString()),
-                  ),
+                return UserCard(
+                user: user,
 
-                  title: Text(user.name),
+                isFavorite: provider.isFavorite(user.id),
 
-                  subtitle: Text(user.email),
+                onFavorite: () {
+                  provider.toggleFavorite(user.id);
+                },
 
-                  trailing: IconButton(
-                    icon: const Icon(
-                      Icons.star,
-                      color: Colors.amber,
-                    ),
-                    onPressed: () {
-                      provider.toggleFavorite(user.id);
-                    },
-                  ),
-
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => DetailScreen(
-                          user: user,
-                        ),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => DetailScreen(
+                        user: user,
                       ),
-                    );
-                  },
-                );
+                    ),
+                  );
+                },
+              );
               },
             ),
     );
