@@ -88,10 +88,18 @@ class _HomeScreenState extends State<HomeScreen> {
               },
             ),
           ),
-
+          // Contador de resultados
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Text('${filteredUsers.length} colaboradores'),
+            ),
+          ),
           // Lista de colaboradores
           Expanded(
             child: provider.isLoading
+            
 
                 // Mostrar indicador mientras carga
                 ? const Center(
