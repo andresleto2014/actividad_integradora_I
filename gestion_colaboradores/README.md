@@ -87,6 +87,8 @@ Para ejecutar las pruebas automatizadas:
 
 flutter test
 
+Incluye pruebas del modelo User y de la lógica de favoritos.
+
 ******Arquitectura******
 El proyecto está organizado por responsabilidades:
 
