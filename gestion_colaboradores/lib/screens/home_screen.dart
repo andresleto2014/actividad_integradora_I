@@ -21,6 +21,7 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
 
+    // Cargar colaboradores y favoritos
     Future.microtask(() async {
       if (!mounted) return;
 
@@ -91,46 +92,90 @@ class _HomeScreenState extends State<HomeScreen> {
           // Lista de colaboradores
           Expanded(
             child: provider.isLoading
+
+                // Mostrar indicador mientras carga
                 ? const Center(
                     child: CircularProgressIndicator(),
                   )
 
-                : filteredUsers.isEmpty
-                    ? const Center(
-                        child: Text(
-                          'No se encontraron colaboradores',
+                // Mostrar mensaje cuando ocurre un error
+                : provider.errorMessage != null
+                    ? Center(
+                        child: Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+
+                              const Icon(
+                                Icons.error_outline,
+                                size: 48,
+                                color: Colors.red,
+                              ),
+
+                              const SizedBox(height: 12),
+
+                              Text(
+                                provider.errorMessage!,
+                                textAlign: TextAlign.center,
+                              ),
+
+                              const SizedBox(height: 16),
+
+                              // Botón para volver a consultar la API
+                              ElevatedButton(
+                                onPressed: () {
+                                  provider.loadUsers();
+                                },
+                                child: const Text('Reintentar'),
+                              ),
+                            ],
+                          ),
                         ),
                       )
 
-                    : ListView.builder(
-                        itemCount: filteredUsers.length,
+                    // Mostrar mensaje si no hay coincidencias
+                    : filteredUsers.isEmpty
+                        ? const Center(
+                            child: Text(
+                              'No se encontraron colaboradores',
+                            ),
+                          )
 
-                        itemBuilder: (context, index) {
+                        // Mostrar lista de colaboradores
+                        : ListView.builder(
+                            itemCount: filteredUsers.length,
 
-                          final user = filteredUsers[index];
-                          return UserCard(
-                            user: user,
+                            itemBuilder: (context, index) {
 
-                            isFavorite: provider.isFavorite(user.id),
+                              final user = filteredUsers[index];
 
-                            onFavorite: () {
-                              provider.toggleFavorite(user.id);
-                            },
+                              return UserCard(
+                                user: user,
 
-                            onTap: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => DetailScreen(
-                                    user: user,
-                                  ),
-                                ),
+                                isFavorite:
+                                    provider.isFavorite(user.id),
+
+                                // Agregar o quitar favoritos
+                                onFavorite: () {
+                                  provider.toggleFavorite(user.id);
+                                },
+
+                                // Abrir detalle del colaborador
+                                onTap: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) =>
+                                          DetailScreen(
+                                        user: user,
+                                      ),
+                                    ),
+                                  );
+                                },
                               );
                             },
-                          );
-
-                        },
-                      ),
+                          ),
           ),
         ],
       ),

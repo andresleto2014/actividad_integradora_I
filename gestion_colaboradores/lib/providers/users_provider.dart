@@ -10,6 +10,7 @@ class UserProvider extends ChangeNotifier {
   List<User> users = [];
 
   bool isLoading = false;
+  String? errorMessage;
 
   // Lista de IDs de colaboradores favoritos
   List<int> favoriteIds = [];
@@ -18,6 +19,7 @@ class UserProvider extends ChangeNotifier {
   Future<void> loadUsers() async {
 
     isLoading = true;
+    errorMessage = null;
     notifyListeners();
 
     try {
@@ -45,7 +47,8 @@ class UserProvider extends ChangeNotifier {
         }
       }
     } catch (e) {
-      debugPrint('Error al cargar colaboradores: $e');
+        errorMessage = 'No se pudieron cargar los colaboradores';
+        debugPrint('Error al cargar colaboradores: $e');
     } finally {
       isLoading = false;
       notifyListeners();
