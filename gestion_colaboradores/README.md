@@ -95,3 +95,42 @@ Services: comunicación con la API.
 Providers: gestión del estado.
 Screens: pantallas de la aplicación.
 Widgets: componentes reutilizables.
+
+******Investigación: Gestión de estado con Provider******
+Para la investigación de la actividad seleccionamos en la actividad Provider. Este es un paquete utilizado en Flutter para administrar y compartir información entre diferentes componentes y pantallas de una aplicación.
+
+¿Qué problema resuelve Provider en mi aplicación?
+En una aplicación Flutter, diferentes pantallas pueden necesitar acceder a la misma información.
+
+Por ejemplo, en nuestro proyecto:
+HomeScreen muestra la lista de colaboradores.
+DetailScreen presenta la información de un colaborador.
+FavoritesScreen muestra los colaboradores favoritos.
+EditUserScreen permite modificar información.
+Provider permite centralizar la información en una clase y compartirla con las pantallas que la necesitan.
+De esta manera, cuando un colaborador se modifica o se marca como favorito, las pantallas pueden actualizarse automáticamente.
+
+La gestión de estado se implementó principalmente en el archivo:
+
+lib/providers/users_provider.dart
+
+Se creó la clase UserProvider:
+
+class UserProvider extends ChangeNotifier {
+  final UsersService _usersService = UsersService();
+
+  List<user> users = [];
+
+  bool isLoading = false;
+  String? errorMessage;
+}
+Esta clase administra información compartida por las pantallas.
+
+users: almacena los colaboradores obtenidos desde la API.
+isLoading: indica si se están cargando los datos.
+errorMessage: almacena los mensajes de error.
+ChangeNotifier: permite notificar cambios a la interfaz.
+
+Fuente: https://docs.flutter.dev/data-and-backend/state-mgmt/simple
+        https://pub.dev/documentation/provider/latest/
+        
