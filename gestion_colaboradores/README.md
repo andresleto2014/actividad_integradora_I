@@ -34,6 +34,9 @@ Muestra la información individual de cada colaborador.
 Búsqueda
 Permite buscar colaboradores por nombre en tiempo real.
 
+Contador de resultados
+Muestra la cantidad de colaboradores encontrados sobre la lista y se actualiza al usar el buscador.
+
 Favoritos
 Permite marcar y desmarcar colaboradores favoritos.
 
