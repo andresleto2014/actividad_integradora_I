@@ -17,24 +17,76 @@ class UserCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListTile(
-      leading: CircleAvatar(
-        child: Text(user.id.toString()),
+    return Card(
+      // Color de fondo
+      color: Colors.white,
+
+      // Separación entre tarjetas
+      margin: const EdgeInsets.symmetric(
+        horizontal: 12,
+        vertical: 6,
       ),
 
-      title: Text(user.name),
+      // Sombra suave
+      elevation: 2,
 
-      subtitle: Text(user.email),
+      // Bordes redondeados
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+      ),
 
-      trailing: IconButton(
-        icon: Icon(
-          isFavorite ? Icons.star : Icons.star_border,
-          color: Colors.amber,
+      child: ListTile(
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 8,
         ),
-        onPressed: onFavorite,
-      ),
 
-      onTap: onTap,
+        // Ícono del colaborador
+        leading: const CircleAvatar(
+          backgroundColor: Color(0xFFE0ECFF),
+          child: Icon(
+            Icons.person,
+            color: Color(0xFF163A70),
+          ),
+        ),
+
+        // Nombre del colaborador
+        title: Text(
+          user.name,
+          style: const TextStyle(
+            fontWeight: FontWeight.bold,
+            fontSize: 16,
+            color: Color(0xFF1F2937),
+          ),
+        ),
+
+        // Correo electrónico
+        subtitle: Padding(
+          padding: const EdgeInsets.only(top: 4),
+          child: Text(
+            user.email,
+            style: const TextStyle(
+              fontSize: 13,
+              color: Colors.grey,
+            ),
+          ),
+        ),
+
+        // Botón de favoritos
+        trailing: IconButton(
+          icon: Icon(
+            isFavorite ? Icons.star : Icons.star_border,
+            color: const Color(0xFFF59E0B),
+          ),
+          tooltip: isFavorite
+              ? 'Quitar de favoritos'
+              : 'Agregar a favoritos',
+          onPressed: onFavorite,
+        ),
+
+        // Abrir detalle
+        onTap: onTap,
+      ),
     );
   }
 }

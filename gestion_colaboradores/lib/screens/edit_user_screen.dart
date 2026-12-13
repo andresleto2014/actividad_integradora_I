@@ -16,8 +16,11 @@ class EditUserScreen extends StatefulWidget {
 }
 
 class _EditUserScreenState extends State<EditUserScreen> {
+
+  // Clave para validar el formulario
   final _formKey = GlobalKey<FormState>();
 
+  // Controladores de los campos
   late TextEditingController nameController;
   late TextEditingController emailController;
   late TextEditingController phoneController;
@@ -26,6 +29,7 @@ class _EditUserScreenState extends State<EditUserScreen> {
   void initState() {
     super.initState();
 
+    // Cargar los datos actuales del colaborador
     nameController = TextEditingController(
       text: widget.user.name,
     );
@@ -41,6 +45,7 @@ class _EditUserScreenState extends State<EditUserScreen> {
 
   @override
   void dispose() {
+    // Liberar los controladores
     nameController.dispose();
     emailController.dispose();
     phoneController.dispose();
@@ -51,38 +56,82 @@ class _EditUserScreenState extends State<EditUserScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+
+      // Barra superior
       appBar: AppBar(
         title: const Text('Editar colaborador'),
       ),
+
       body: Padding(
         padding: const EdgeInsets.all(16),
+
         child: Form(
           key: _formKey,
+
           child: ListView(
             children: [
+
+              // Icono de edición
+              const Center(
+                child: CircleAvatar(
+                  radius: 40,
+                  backgroundColor: Color(0xFFE0ECFF),
+                  child: Icon(
+                    Icons.edit,
+                    size: 40,
+                    color: Color(0xFF163A70),
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 16),
+
+              // Título del formulario
+              const Text(
+                'Actualizar información del colaborador',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF163A70),
+                ),
+              ),
+
+              const SizedBox(height: 24),
+
+              // Campo: Nombre completo
               TextFormField(
                 controller: nameController,
+
                 decoration: const InputDecoration(
                   labelText: 'Nombre completo',
+                  prefixIcon: Icon(Icons.person),
                   border: OutlineInputBorder(),
                 ),
+
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
                     return 'Ingrese el nombre';
                   }
+
                   return null;
                 },
               ),
 
               const SizedBox(height: 16),
 
+              // Campo: Correo electrónico
               TextFormField(
                 controller: emailController,
+
                 decoration: const InputDecoration(
                   labelText: 'Correo electrónico',
+                  prefixIcon: Icon(Icons.email),
                   border: OutlineInputBorder(),
                 ),
+
                 keyboardType: TextInputType.emailAddress,
+
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
                     return 'Ingrese el correo';
@@ -100,49 +149,70 @@ class _EditUserScreenState extends State<EditUserScreen> {
 
               const SizedBox(height: 16),
 
+              // Campo: Teléfono
               TextFormField(
                 controller: phoneController,
+
                 decoration: const InputDecoration(
                   labelText: 'Teléfono',
+                  prefixIcon: Icon(Icons.phone),
                   border: OutlineInputBorder(),
                 ),
+
                 keyboardType: TextInputType.phone,
+
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
                     return 'Ingrese el teléfono';
                   }
+
                   return null;
                 },
               ),
 
               const SizedBox(height: 24),
 
-              ElevatedButton(
-                onPressed: () async  {
-                  if (_formKey.currentState!.validate()) {
+              // Botón para guardar los cambios
+              SizedBox(
+                width: double.infinity,
 
-                    // Crear colaborador con los datos modificados
-                    final updatedUser = User(
-                      id: widget.user.id,
-                      name: nameController.text.trim(),
-                      username: widget.user.username,
-                      email: emailController.text.trim(),
-                      phone: phoneController.text.trim(),
-                      website: widget.user.website,
-                    );
+                child: ElevatedButton.icon(
+                  icon: const Icon(Icons.save),
 
+                  label: const Text('Guardar cambios'),
+
+                  onPressed: () async {
+
+                    // Validar los campos
+                    if (_formKey.currentState!.validate()) {
+
+                      // Crear el colaborador actualizado
+                      final updatedUser = User(
+                        id: widget.user.id,
+                        name: nameController.text.trim(),
+                        username: widget.user.username,
+                        email: emailController.text.trim(),
+                        phone: phoneController.text.trim(),
+                        website: widget.user.website,
+                      );
+
+                      // Obtener Provider
                       final provider = context.read<UserProvider>();
 
-                      // Actualizar el colaborador en memoria
+                      // Actualizar los datos en memoria
                       provider.updateUser(updatedUser);
 
+                      // Guardar los cambios localmente
                       await provider.saveUserChanges(updatedUser);
 
+                      // Verificar que la pantalla siga abierta
                       if (!context.mounted) return;
+
+                      // Regresar al detalle del colaborador
                       Navigator.pop(context);
-                  }
-                },
-                child: const Text('Guardar cambios'),
+                    }
+                  },
+                ),
               ),
             ],
           ),

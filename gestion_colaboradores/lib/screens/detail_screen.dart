@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 import 'package:gestion_colaboradores/models/user.dart';
+import 'package:gestion_colaboradores/providers/users_provider.dart';
 import 'edit_user_screen.dart';
 
 class DetailScreen extends StatelessWidget {
@@ -12,49 +14,101 @@ class DetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final provider = context.watch<UserProvider>();
+
+    final updatedUser = provider.users.firstWhere(
+      (u) => u.id == user.id,
+      orElse: () => user,
+    );
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Detalle del colaborador'),
       ),
-
-      body: Padding(
+      body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
-
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-
           children: [
-            Text(
-              user.name,
-              style: const TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
+            const CircleAvatar(
+              radius: 45,
+              backgroundColor: Color(0xFFE0ECFF),
+              child: Icon(
+                Icons.person,
+                size: 50,
+                color: Color(0xFF163A70),
               ),
             ),
 
-            const SizedBox(height: 20),
+            const SizedBox(height: 16),
 
-            Text('Usuario: ${user.username}'),
-            Text('Correo: ${user.email}'),
-            Text('Teléfono: ${user.phone}'),
-            Text('Sitio web: ${user.website}'),
+            Text(
+              updatedUser.name,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+                color: Color(0xFF163A70),
+              ),
+            ),
 
-            const SizedBox(height: 30),
+            const SizedBox(height: 24),
 
-            ElevatedButton.icon(
-              icon: const Icon(Icons.edit),
-              label: const Text('Editar colaborador'),
-
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => EditUserScreen(
-                      user: user,
-                    ),
+            Card(
+              color: Colors.white,
+              elevation: 2,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Column(
+                children: [
+                  ListTile(
+                    leading: const Icon(Icons.badge),
+                    title: const Text('Usuario'),
+                    subtitle: Text(updatedUser.username),
                   ),
-                );
-              },
+                  const Divider(),
+
+                  ListTile(
+                    leading: const Icon(Icons.email),
+                    title: const Text('Correo electrónico'),
+                    subtitle: Text(updatedUser.email),
+                  ),
+                  const Divider(),
+
+                  ListTile(
+                    leading: const Icon(Icons.phone),
+                    title: const Text('Teléfono'),
+                    subtitle: Text(updatedUser.phone),
+                  ),
+                  const Divider(),
+
+                  ListTile(
+                    leading: const Icon(Icons.language),
+                    title: const Text('Sitio web'),
+                    subtitle: Text(updatedUser.website),
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 24),
+
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton.icon(
+                icon: const Icon(Icons.edit),
+                label: const Text('Editar colaborador'),
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => EditUserScreen(
+                        user: updatedUser,
+                      ),
+                    ),
+                  );
+                },
+              ),
             ),
           ],
         ),
