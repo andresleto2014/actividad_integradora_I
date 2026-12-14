@@ -134,3 +134,10 @@ ChangeNotifier: permite notificar cambios a la interfaz.
 Fuente: https://docs.flutter.dev/data-and-backend/state-mgmt/simple
         https://pub.dev/documentation/provider/latest/
         
+****** USO de la IA en el proyecto******
+Se ha usado la IA para 3 problematicas.
+Cuando el colaborador se editaba, esta información no se actualizaba en el form de los datos de usuario, se debe salir y volver a entrar para que se tome lo correco. Se realizo un promt con la problematica y claude code nos recomendó escucha con context.watch y busca al colaborador actualizado en provider.users. Por eso, al volver del formulario, el detalle también muestra los datos nuevos.
+
+Durante la colaboración con un compañero tuve problemas porque uso una versión de Flutter (3.47) superior a la suya. Al ejecutar su proyecto, Gradle exigía una versión más nueva que la configurada, y Flutter marcaba material.dart como obsoleto y modificaba archivos automáticamente, que aparecían como cambios al hacer commit sin ser parte de mi mejora. Con apoyo de la IA Claude Code ejecuté la app con flutter run --android-skip-build-dependency-validation, que omite la verificación de la versión de Gradle, y descarté en GitHub Desktop los archivos modificados automáticamente, para que mi Pull Request solo incluyera mi mejora.
+
+Crear el issue y el Pull Request fue un reto porque era la primera vez que colaboraba en un repositorio ajeno con este flujo. Tuve que aprender a trabajar en una rama propia sin tocar main, y corregir su nombre al formato fix/<usuario>-<mejora>. También cambié de mejora al descubrir que la búsqueda ya existía, y simulé los errores para tomar las capturas antes/después. Al final logré un PR limpio con 3 commits, enlazado al issue con Closes #2, que entendí como la forma ordenada de proponer cambios para que el dueño los revise antes de integrarlos. Todo este proceso fue asistido por claude code ya que corria el riesgo de afectar la rama main.
